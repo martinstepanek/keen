@@ -104,6 +104,23 @@ namespace KeenActionParser
                 return literal;
             }
 
+            if (node.Value is OpeningSquareBracket || node.Value is ClosingSquareBracket)
+            {
+                if (node.Children.Count == 0)
+                {
+                    throw new Exception("Empty collections are not allowed");
+                }
+
+                var expressions = new List<Expression>();
+                foreach (var child in node.Children)
+                {
+                    expressions.Add(CreateExpression(child));
+                }
+
+                var collection = new Collection {Expressions = expressions};
+                return collection;
+            }
+
             throw new Exception("Unexpected token: " + node.Value.GetType());
         }
     }

@@ -1,0 +1,28 @@
+number.is(1);
+result.is(number.plus(5).plus(number));
+result.print();
+
+is
+- number
+- 1
+
+word=is
+- word=result
+- word=plus
+ - word=plus
+  - word=number
+  - number=5
+ - word=number
+
+  
+  
+word=is -> func/assing
+- word=result -> var
+- word=plus -> func
+ - word=plus -> func
+  - word=number -> var
+  - number=5 -> literal
+ - word=number -> var
+
+
+
